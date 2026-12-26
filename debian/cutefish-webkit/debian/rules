@@ -4,6 +4,12 @@
 export DEB_CFLAGS_MAINT_STRIP = -g
 export DEB_CXXFLAGS_MAINT_STRIP = -g
 
+# JavaScriptCore's assembly interpreter has no BTI landing pads, so enforcing BTI kills the first script.
+include /usr/share/dpkg/architecture.mk
+ifeq ($(DEB_HOST_ARCH),arm64)
+export DEB_BUILD_MAINT_OPTIONS = hardening=-branch
+endif
+
 %:
 	dh $@ --buildsystem=cmake+ninja
 
