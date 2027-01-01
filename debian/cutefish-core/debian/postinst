@@ -21,11 +21,10 @@ case "$1" in
 	x-session-manager /usr/bin/cutefish-session 60
 
         # The shared Applications folder: administrators change it, others
-        # through cutefish-applications-folder.
+        # through cutefish-applications-folder. Its ACL is in tmpfiles.d.
         mkdir -p /Applications
         chown root:sudo /Applications
         chmod 2775 /Applications
-        setfacl -m g:sudo:rwx -m d:g:sudo:rwx /Applications
 
         # Disk images that programs attach themselves are mounted here,
         # each user's in a folder of its own.

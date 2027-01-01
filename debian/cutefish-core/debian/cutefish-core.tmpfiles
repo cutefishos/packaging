@@ -1,0 +1,3 @@
+# Administrators change the shared Applications folder. Set at every boot: an
+# installed system comes from a squashfs image, which stores no ACLs.
+a+ /Applications - - - - group:sudo:rwx,default:group:sudo:rwx
