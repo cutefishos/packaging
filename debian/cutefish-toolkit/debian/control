@@ -27,7 +27,8 @@ Build-Depends: cmake,
                libwebp-dev,
                libtiff-dev,
                libheif-dev,
-               libjxl-dev
+               libjxl-dev,
+               libsquashfs-dev
 Standards-Version: 4.7.2
 Homepage: https://github.com/cutefishos/cutefish-toolkit
 
@@ -35,7 +36,8 @@ Package: cutefish-toolkit
 Architecture: any
 Depends: ${misc:Depends},
          ${shlibs:Depends}
-Recommends: libjxl0.11
+Recommends: libjxl0.11,
+            libsquashfs1
 Description: Cutefish UI toolkit
  The toolkit every Cutefish application is built with: a Wayland client for
  cutefish-compositor that draws with Skia on GLES, with retained views, text
